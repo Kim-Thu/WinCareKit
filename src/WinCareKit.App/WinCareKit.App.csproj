@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+  <!--
+    Windows/Infrastructure are referenced only so the composition root can
+    register their implementations (ADR 0001). View/ViewModel code must not
+    use concrete adapters or Windows APIs from those projects.
+  -->
+  <ItemGroup>
+    <ProjectReference Include="..\WinCareKit.Application\WinCareKit.Application.csproj" />
+    <ProjectReference Include="..\WinCareKit.Infrastructure\WinCareKit.Infrastructure.csproj" />
+    <ProjectReference Include="..\WinCareKit.Windows\WinCareKit.Windows.csproj" />
+  </ItemGroup>
+</Project>
