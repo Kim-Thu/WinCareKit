@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-test:
+    name: Build and test (Windows)
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restore
+        run: dotnet restore WinCareKit.slnx
+
+      - name: Verify formatting
+        run: dotnet format WinCareKit.slnx --verify-no-changes --no-restore
+
+      - name: Build
+        run: dotnet build WinCareKit.slnx --configuration Release --no-restore -warnaserror
+
+      - name: Test
+        run: dotnet test WinCareKit.slnx --configuration Release --no-build
