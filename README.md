@@ -24,7 +24,10 @@ tests/
 ```
 
 Chiều phụ thuộc và forbidden references: xem
-[ADR 0001](docs/adr/0001-clean-architecture-layers.md). Architecture test
+[ADR 0001](docs/adr/0001-clean-architecture-layers.md). Convention tổ chức
+feature/folder/naming: xem
+[feature-module conventions](docs/architecture/feature-module-conventions.md).
+Architecture test
 trong `WinCareKit.Tests` kiểm chứng các quy tắc này trên project file thật,
 nên reference sai chiều sẽ làm CI đỏ.
 
