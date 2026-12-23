@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <!-- Test method names use underscores to separate scenario and expectation. -->
+    <NoWarn>$(NoWarn);CA1707</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\WinCareKit.App\WinCareKit.App.csproj" />
+    <ProjectReference Include="..\..\src\WinCareKit.Application\WinCareKit.Application.csproj" />
+    <ProjectReference Include="..\..\src\WinCareKit.Domain\WinCareKit.Domain.csproj" />
+    <ProjectReference Include="..\..\src\WinCareKit.Infrastructure\WinCareKit.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\WinCareKit.Windows\WinCareKit.Windows.csproj" />
+  </ItemGroup>
+</Project>

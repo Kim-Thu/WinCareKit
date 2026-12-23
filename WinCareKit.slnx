@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/WinCareKit.App/WinCareKit.App.csproj" />
+    <Project Path="src/WinCareKit.Application/WinCareKit.Application.csproj" />
+    <Project Path="src/WinCareKit.Domain/WinCareKit.Domain.csproj" />
+    <Project Path="src/WinCareKit.Infrastructure/WinCareKit.Infrastructure.csproj" />
+    <Project Path="src/WinCareKit.Windows/WinCareKit.Windows.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/WinCareKit.Tests/WinCareKit.Tests.csproj" />
+  </Folder>
+</Solution>
